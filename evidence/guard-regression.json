@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "At positive baseline bound",
+      "cell": "C30",
+      "result": -28.5
+    },
+    {
+      "name": "Above positive baseline2.5",
+      "cell": "C31",
+      "result": "n.a."
+    },
+    {
+      "name": "Above positive baseline3",
+      "cell": "C32",
+      "result": "n.a."
+    },
+    {
+      "name": "At negative baseline bound",
+      "cell": "C26",
+      "result": -203.5
+    },
+    {
+      "name": "Below negative baseline bound",
+      "cell": "C26",
+      "result": "n.a."
+    },
+    {
+      "name": "Zero baseline valid zero reduction",
+      "cell": "C26",
+      "result": -116
+    },
+    {
+      "name": "Zero baseline positive reduction",
+      "cell": "C27",
+      "result": "n.a."
+    },
+    {
+      "name": "Missing selected driver",
+      "cell": "C26",
+      "result": "n.a."
+    },
+    {
+      "name": "Restored default valid zero point",
+      "cell": "C26",
+      "result": -116
+    },
+    {
+      "name": "Restored default selected point",
+      "cell": "C30",
+      "result": -28.5
+    },
+    {
+      "name": "Restored default3minute point",
+      "cell": "C32",
+      "result": 15.25
+    }
+  ],
+  "main_model_case_restored": "Base",
+  "all_original_default_results_unchanged": true
+}

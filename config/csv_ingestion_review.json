@@ -1,0 +1,36 @@
+{
+  "review_version": "2026-12-12-csv-v1",
+  "review_kind": "Independent project interpretation; no City approval claimed",
+  "status_map": {
+    "Completed": {
+      "is_terminal": true,
+      "outcome_category": "administrative_completed"
+    },
+    "Canceled": {
+      "is_terminal": true,
+      "outcome_category": "administrative_canceled"
+    },
+    "Open": {
+      "is_terminal": false,
+      "outcome_category": "open"
+    }
+  },
+  "unknown_status_policy": "Retain typed unknown status as timing-invalid/unmapped; never guess a terminal or outcome mapping. Original smoke fail-fast policy remains unchanged.",
+  "completed_work_verified": false,
+  "canceled_is_completed_work": false,
+  "analysis_timezone": "America/Chicago",
+  "as_of_utc_field": "extraction_finished_at_utc",
+  "source_timestamp_storage": "timestamp without time zone; preserve floating source values",
+  "source_clock_basis": "Socrata floating-timestamp documentation gives Chicago as a Central-time publisher example",
+  "source_dst_semantics_verified": false,
+  "duration_semantics": "Nominal fractional calendar days; no exact physical elapsed-hour claims",
+  "convert_source_dates_to_utc": false,
+  "modification_before_closure_policy": "Preserve warning; does not by itself invalidate creation-to-closure order",
+  "city_sla_assumed": false,
+  "references": [
+    "https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf",
+    "https://dev.socrata.com/docs/datatypes/floating_timestamp.html",
+    "https://www.postgresql.org/docs/16/datatype-datetime.html"
+  ],
+  "representation_version": "csv-database-1"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scenarios": 31,
+  "comparisons": 868,
+  "reference": "Actual live PostgreSQL",
+  "actual": "Actual Power BI Desktop DAX",
+  "errors": [],
+  "structure_pass": true,
+  "tables": 4,
+  "active_one_way_many_to_one_relationships": 2,
+  "tolerance": "1e-8 UTC-hour or rate units"
+}

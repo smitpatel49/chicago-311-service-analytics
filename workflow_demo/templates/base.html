@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Chicago 311 | Synthetic workflow{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script>
+<meta name="csrf-token" content="{{ session.csrf if session else '' }}">
+<meta name="environment-id" content="{{ environment_id }}"><meta name="actor-id" content="{{ actor.user_id if actor else '' }}"></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="brand">Chicago 311 <span>SYNTHETIC DEMO</span></div>
+<p>Original fictional cases. No City connection, resident messages or source-data edits.</p>
+{% if actor %}<nav aria-label="Main"><a href="/queue">Queue</a><a href="/evidence">Evidence boundary</a><span>{{ actor.login_name }} · {{ actor.role }}</span>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="secondary">Sign out</button></form></nav>{% endif %}</header>
+<main id="main"><section id="pending" class="notice" hidden aria-label="Pending submission"><h2>Submission awaiting a result</h2><p id="pending-summary"></p>
+<button id="retry-pending" type="button">Retry original submission</button><button id="discard-pending" class="secondary" type="button">Discard local copy and review</button>
+<p>Retry returns the recorded result if already saved. Discarding does not undo a saved action.</p></section>
+<section id="errors" class="error" hidden role="alert" tabindex="-1"><h2>Submission needs attention</h2><p id="error-message"></p><p id="error-reference"></p><a href="">Refresh and review the current case</a></section>
+{% block content %}{% endblock %}</main><footer>Local portfolio prototype · Synthetic UTC events · No official SLA or measured savings</footer></body></html>

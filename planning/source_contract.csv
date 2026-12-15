@@ -1,0 +1,48 @@
+entity,column,source_file,phase,postgres_type,nullable,key_role,validation
+requests,sr_number,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,TEXT,no,primary within observation,Request identifier; key within a chosen observation
+requests,sr_type,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,TEXT,yes,,Service type; profile actual values before scope selection
+requests,sr_short_code,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,TEXT,yes,,Source service-type code
+requests,owner_department,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,TEXT,yes,,Department with initial responsibility; not proven current assignee
+requests,status,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,TEXT,yes,,Latest source status; map actual values explicitly
+requests,origin,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,TEXT,yes,,How request was opened; profile source mix
+requests,created_date,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,TIMESTAMP,yes,,Creation time; preserve source clock convention
+requests,last_modified_date,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,TIMESTAMP,yes,,Latest modification; not a complete event history
+requests,closed_date,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,TIMESTAMP,yes,,Recorded closure; validate status and chronology
+requests,duplicate,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,BOOLEAN,yes,,Source duplicate flag; unknown is not false
+requests,legacy_record,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,BOOLEAN,yes,,Source legacy flag; report unknown explicitly
+requests,parent_sr_number,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,TEXT,yes,,Parent request if present; parent may be outside cohort
+requests,community_area,requests.json in a READY smoke bundle; requests.csv in a READY SODA3 bundle,MVP,INTEGER,yes,,Coarse geography; reported requests do not measure total need
+status_map,status,config/status_clock_review.json,MVP,TEXT,no,primary,Actual observed source value; unmapped status invalid
+status_map,is_terminal,config/status_clock_review.json,MVP,BOOLEAN,no,,Reviewed administrative terminal status; not proof work completed
+snapshot,snapshot_id,generated configuration or audit,MVP,TEXT,no,unique,Exactly one configured latest-state observation
+snapshot,as_of_local,generated configuration or audit,MVP,TIMESTAMP,no,,Extraction-end UTC converted via America/Chicago; SQL/Python agree; source dates unchanged; nominal-day convention only
+demo_policy,sr_type,generated configuration or audit,MVP,TEXT,no,primary,Exact profiled type; no row means no target
+demo_policy,target_days,generated configuration or audit,MVP,NUMERIC,yes,,Finite non-negative calendar-day proposal; absent target gives unknown breach
+run_counts,snapshot_id,generated configuration or audit,MVP,TEXT,no,compound key,Shared snapshot filter across audit and request facts
+run_counts,cohort_date,generated configuration or audit,MVP,DATE,no,compound key,Shared created-date filter; explicit Unknown member for unavailable source dates
+run_counts,sr_type,generated configuration or audit,MVP,TEXT,no,compound key,Shared type filter; explicit Unknown member for unavailable type
+run_counts,source_rows,generated configuration or audit,MVP,BIGINT,no,,Input count BEFORE parser rejects; source_rows=staged_rows+rejected_rows
+run_counts,staged_rows,generated configuration or audit,MVP,BIGINT,no,,Count rows retained in staged request fact
+run_counts,rejected_rows,generated configuration or audit,MVP,BIGINT,no,,Count source rows rejected before staging; no silent deletion
+snapshot,singleton,generated configuration,MVP,BOOLEAN,no,primary,TRUE only; exactly one configuration row required
+status_map,outcome_category,config/status_clock_review.json,MVP,TEXT,no,,administrative_completed administrative_canceled or open; do not merge cancellation into completed service
+status_map,review_version,config/status_clock_review.json,MVP,TEXT,no,,Self-reviewed project interpretation; not City approval
+raw_requests,snapshot_id,manifest plus generated identifier,MVP,TEXT,no,compound key,One immutable observed extract
+raw_requests,row_index,requests.json position,MVP,INTEGER,no,compound key,Zero-based source array index; retained for audit linkage
+raw_requests,source_record,requests.json,MVP,JSONB,no,,Original parsed object; exact raw response bytes preserved outside database
+row_warnings,snapshot_id,validation.json,MVP,TEXT,no,compound key,Links warnings to original observation
+row_warnings,row_index,validation.json,MVP,INTEGER,no,compound key,Links warning to raw source array position
+row_warnings,warning_code,validation.json,MVP,TEXT,no,compound key,Preserve all four modified_before_closed warnings
+observations,extraction_started_at_utc,manifest.json,MVP,TIMESTAMPTZ,no,,Real extraction start; never source event time
+observations,extraction_finished_at_utc,manifest.json,MVP,TIMESTAMPTZ,no,,Real extraction end and basis for observation clock
+observations,review_config,config/status_clock_review.json,MVP,JSONB,no,,Persist exact adopted review configuration per observation
+observations,raw_manifest_sha256,manifest.json bytes,MVP,TEXT,no,unique,Reject same source observation loaded under a second identifier
+case_snapshot,snapshot_id,sql/11_analytical_marts.sql,MVP,TEXT,no,compound key,Only cfg.snapshot current observation
+case_snapshot,sr_number,stg.requests,MVP,TEXT,no,compound key,One staged request; warnings pre-aggregated to avoid fanout
+case_snapshot,operational_flag,SQL reviewed eligibility,MVP,INTEGER,yes,,0 excluded; 1 operational; null unknown inputs; timing separate
+case_snapshot,outcome_category,cfg.observations.review_config,MVP,TEXT,yes,,Frozen administrative outcome; canceled and completed remain separate
+case_snapshot,analytic_state,SQL reviewed eligibility,MVP,TEXT,no,,open closed invalid excluded; unknown status invalid
+case_snapshot,analytic_reason,SQL reviewed eligibility,MVP,TEXT,yes,,Explicit exclusion/invalidity reason; null for valid open/closed
+case_snapshot,elapsed_days,Floating source dates and fixed observation clock,MVP,NUMERIC,yes,,Nominal fractional calendar days for valid open/closed only
+case_snapshot,warning_codes,audit.row_warnings grouped by observation and row,MVP,TEXT[],no,,All preserved codes; empty array for no warnings
+case_snapshot,demo_threshold_breached,cfg.demo_policy and validated elapsed days,MVP,BOOLEAN,yes,,Missing target or invalid timing gives null; comparison strictly greater than target

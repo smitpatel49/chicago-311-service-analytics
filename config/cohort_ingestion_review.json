@@ -1,0 +1,21 @@
+{
+  "representation_version": "cohort-database-1",
+  "review_version": "2026-12-12-wa06-v1",
+  "review_kind": "Independent project interpretation; no City approval claimed",
+  "analysis_timezone": "America/Chicago",
+  "observation_clock": "selected_source_interval_end",
+  "source_dates": "unchanged floating timestamps; never convert to UTC",
+  "duration_semantics": "Nominal fractional calendar days; not exact physical hours",
+  "atomic_snapshot_guaranteed": false,
+  "status_map": {
+    "Completed": {"is_terminal": true, "outcome_category": "administrative_completed"},
+    "Canceled": {"is_terminal": true, "outcome_category": "administrative_canceled"},
+    "Open": {"is_terminal": false, "outcome_category": "open"}
+  },
+  "unknown_policy": "Nullable flags remain unknown; unmapped status invalidates timing, not staging",
+  "modification_before_closure_policy": "Retain warning; does not alone invalidate creation-to-closure timing",
+  "source_dst_semantics_verified": false,
+  "targets_configured": false,
+  "completed_work_verified": false,
+  "city_sla_assumed": false
+}

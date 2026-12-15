@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="card error"><h1>{{ error.code|replace('_',' ')|title }}</h1><p>{{ error.message }}</p><p>Request reference: {{ request.state.request_id }}</p><a href="/login">Sign in again</a> · <a href="/queue">Review the queue</a></section>{% endblock %}

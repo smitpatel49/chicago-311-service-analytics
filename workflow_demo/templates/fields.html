@@ -1,0 +1,10 @@
+{% for f in fields %}{% set id=action ~ '-' ~ f.name %}
+{% if f.kind=='hidden' %}<input type="hidden" name="{{ f.name }}" value="{{ f.value }}">{% else %}
+<div class="field"><label for="{{ id }}">{{ f.label }}</label>
+{% if f.kind in ['select','workers'] %}<select id="{{ id }}" name="{{ f.name }}" {% if f.required %}required{% endif %}>
+<option value="">Choose…</option>{% for value in f.options %}{% if f.kind=='workers' %}<option value="{{ value.user_id }}">{{ value.login_name }}</option>{% else %}<option value="{{ value }}" {% if value==f.value %}selected{% endif %}>{{ value }}</option>{% endif %}{% endfor %}</select>
+{% elif f.kind=='textarea' %}<textarea id="{{ id }}" name="{{ f.name }}" rows="3" maxlength="{{ f.maximum }}" {% if f.required %}required{% endif %}></textarea>
+{% else %}<input id="{{ id }}" name="{{ f.name }}" value="{{ f.value or '' }}" maxlength="{{ f.maximum }}" {% if f.required %}required{% endif %}>{% endif %}
+<span class="field-error" id="error-{{ id }}"></span></div>{% endif %}{% endfor %}
+<div class="field"><label for="{{ action }}-reason">Audit reason</label><textarea id="{{ action }}-reason" name="reason" rows="2" maxlength="500" required></textarea>
+<span class="field-error" id="error-{{ action }}-reason"></span></div>

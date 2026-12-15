@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Sign in | Chicago 311 demo{% endblock %}{% block content %}
+<section class="card narrow"><h1>Sign in to the synthetic queue</h1><p>Use a private demo persona. Role permissions are assigned by the server.</p>
+<form method="post" action="/login"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label for="login">Demo login</label><input id="login" name="login" autocomplete="username" maxlength="64" required>
+<label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" maxlength="256" required>
+<button>Sign in</button></form><p>Login details are in the local private credentials file described in the runbook.</p></section>{% endblock %}

@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "engine": "Artifact Tool saved-XLSX import/recalculation;native Excel not exercised",
+  "cases_verified": [
+    "Low",
+    "Base",
+    "High"
+  ],
+  "case_value_comparisons": 66,
+  "mutations": [
+    {
+      "name": "Selected reduction missing",
+      "status": "Input needed",
+      "net_hours": "n.a."
+    },
+    {
+      "name": "Selected reduction zero",
+      "status": "Valid",
+      "net_hours": -116
+    },
+    {
+      "name": "Negative reduction retained",
+      "status": "Valid",
+      "net_hours": -159.75
+    },
+    {
+      "name": "Reduction greater than baseline",
+      "status": "Invalid",
+      "net_hours": "n.a."
+    },
+    {
+      "name": "Restored base",
+      "status": "Valid",
+      "net_hours": -28.5
+    },
+    {
+      "name": "Unselected High reduction blank",
+      "status": "Valid",
+      "net_hours": -28.5
+    },
+    {
+      "name": "Selected High with blank driver",
+      "status": "Input needed",
+      "net_hours": "n.a."
+    },
+    {
+      "name": "Zero adoption keeps effort",
+      "status": "Valid",
+      "net_hours": -116
+    },
+    {
+      "name": "Zero volume keeps effort",
+      "status": "Valid",
+      "net_hours": -116
+    },
+    {
+      "name": "Recurring QA increases by two hours/month",
+      "status": "Valid",
+      "net_hours": -52.5
+    },
+    {
+      "name": "One-off training adds ten hours",
+      "status": "Valid",
+      "net_hours": -38.5
+    },
+    {
+      "name": "No ramp",
+      "status": "Valid",
+      "net_hours": -16
+    }
+  ],
+  "starting_and_restored_case": "Base",
+  "independent_context_unchanged": true,
+  "original_file_unchanged": true
+}

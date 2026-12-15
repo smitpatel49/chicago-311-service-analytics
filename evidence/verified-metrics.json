@@ -1,0 +1,45 @@
+{
+  "source": "Retained verified observations;no fresh acquisition",
+  "creation_range": "2025-01-01 inclusive to 2026-01-01 exclusive",
+  "observed": "2026-12-12;36per-source batches;not atomic",
+  "raw_staged": 183769,
+  "operational": 175604,
+  "timing_eligible": 175604,
+  "eligible_outcomes": {
+    "Completed": 173046,
+    "Canceled": 837,
+    "Open": 1721
+  },
+  "wider_warning_rows": 3457,
+  "smoke": {
+    "raw_staged": 257,
+    "operational": 251,
+    "timing_eligible": 251,
+    "Completed": 240,
+    "Canceled": 9,
+    "Open": 2,
+    "warning_rows": 4,
+    "warning_split": {
+      "Completed": 3,
+      "Canceled": 1
+    }
+  },
+  "synthetic": {
+    "cases": 10,
+    "events": 39,
+    "operations": 39,
+    "current_outcomes": {
+      "Completed": 2,
+      "Canceled": 2,
+      "Nonterminal": 6
+    },
+    "episode_outcomes": {
+      "Completed": 2,
+      "Canceled": 3,
+      "Nonterminal": 6
+    }
+  },
+  "SQL_DAX_scenarios": 135,
+  "SQL_DAX_comparisons": 5652,
+  "benefits": "Modeled only"
+}

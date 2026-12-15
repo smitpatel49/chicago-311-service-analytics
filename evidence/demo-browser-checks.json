@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Original four warnings visible",
+    "Wider baseline rows",
+    "Empty day zero",
+    "Empty denominator n.a.",
+    "Separated wider outcomes",
+    "Low negative model",
+    "High modeled net",
+    "Base restored",
+    "Historical outcomes separate",
+    "Replay case 0",
+    "Replay case 1",
+    "Replay case 2",
+    "Replay case 3",
+    "Replay case 4",
+    "Replay case 5",
+    "Replay case 6",
+    "Replay case 7",
+    "Replay case 8",
+    "Replay case 9",
+    "Keyboard focus exists",
+    "Narrow viewport readable",
+    "No script errors",
+    "No network requests"
+  ],
+  "errors": [],
+  "network_requests": 0,
+  "engine": "Dedicated fresh headless Chrome;offline file;no normal-server interaction"
+}

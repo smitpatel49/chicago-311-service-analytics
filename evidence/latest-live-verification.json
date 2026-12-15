@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "date": "2026-12-14",
+  "scope": "Read-only recheck after local database recovery",
+  "original_source_fingerprints_match_accepted": true,
+  "original_warnings": 4,
+  "warning_split": {
+    "Completed": 3,
+    "Canceled": 1
+  },
+  "smoke": {
+    "raw_staged": 257,
+    "operational": 251,
+    "timing_eligible": 251,
+    "Completed": 240,
+    "Canceled": 9,
+    "Open": 2
+  },
+  "wider": {
+    "staged": 183769,
+    "operational": 175604,
+    "timing_eligible": 175604,
+    "Completed": 173046,
+    "Canceled": 837,
+    "Open": 1721,
+    "warnings": 3457
+  },
+  "normal_synthetic_snapshot_unchanged": true,
+  "normal_counts": [
+    10,
+    39,
+    39
+  ],
+  "completed_canceled_separate": true
+}

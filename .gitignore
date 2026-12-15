@@ -1,0 +1,12 @@
+.env
+.workflow.env
+.venv/
+.venv-*/
+node_modules/
+__pycache__/
+*.pyc
+data/raw/
+data/staging/
+artifacts/private/
+**/.pbi/
+*.pbix

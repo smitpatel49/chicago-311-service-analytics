@@ -1,0 +1,11 @@
+{
+  "checked_at_utc": "2026-12-14T16:56:29.834209+00:00",
+  "cases": 67,
+  "measure_comparisons": 3082,
+  "errors": [],
+  "pass": true,
+  "relationship_checks_pass": true,
+  "table_count": 9,
+  "engine": "Actual Power BI Desktop Analysis Services DAX",
+  "tolerance": "1e-9 nominal days or rate units"
+}

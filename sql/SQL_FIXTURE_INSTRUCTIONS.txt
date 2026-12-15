@@ -1,0 +1,19 @@
+DATABASE FIXTURE EXAMPLES
+
+The 00, 10 and 20 SQL files can be run in sequence in a new, isolated PostgreSQL
+test database. 00 creates a minimal staging contract and original synthetic rows;
+10 builds the example mart; 20 asserts the expected outputs using PostgreSQL.
+These files have not been executed against a PostgreSQL server in this kit.
+Do not run fixture setup in a database containing your real project tables.
+
+Ask Codex to create a separate fixture_test database, execute the three files
+with psql ON_ERROR_STOP enabled, capture results and preserve any failure log.
+The CREATE statements deliberately fail if objects already exist. Use a fresh
+test database for a repeat run; no destructive cleanup is included here.
+
+Extend the fixture with every relevant UAT boundary. Keep real-source ingestion
+integration tests separate from synthetic business-rule tests.
+
+Revised fixtures include customer/state and monetary completeness (commerce),
+or source-audit counts, unknown status/flags and missing thresholds (service).
+Run tests/INTEGRATION_ACCEPTANCE.txt against the eventual implementation.

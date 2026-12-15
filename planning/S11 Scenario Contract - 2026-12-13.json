@@ -1,0 +1,28 @@
+{
+  "version": "s11-effort-scenario-1",
+  "client_date": "2026-12-13",
+  "scope": "Hypothetical administrative-review pilot; modeled effort only; no City implementation or measured savings",
+  "metric_reference": "S08 synthetic handling effort scenario; existing metric dictionary unchanged",
+  "horizon_months": 12,
+  "opening_case": "Base",
+  "common": {"monthly_requests":500,"baseline_minutes":8,"ramp_months":3,"ramp_fraction":0.5},
+  "cases": {
+    "Low":{"adoption":0.25,"minutes_reduction":1,"discovery_hours":40,"build_hours":40,"training_hours":40,"qa_hours_month":2,"maintenance_hours_month":1},
+    "Base":{"adoption":0.5,"minutes_reduction":2,"discovery_hours":24,"build_hours":24,"training_hours":32,"qa_hours_month":2,"maintenance_hours_month":1},
+    "High":{"adoption":0.75,"minutes_reduction":3,"discovery_hours":16,"build_hours":16,"training_hours":28,"qa_hours_month":2,"maintenance_hours_month":2}
+  },
+  "assumption_status":"All pilot inputs are analyst-chosen illustrative assumptions;not measured, stakeholder-validated, budgeted or approved operating targets",
+  "interpretation":"Low/Base/High refer to modeled benefit conditions,not probabilities or forecasts. One-off effort is charged at month1;recurring overhead applies all12months. Ramp halves steady adoption during months1-3.",
+  "benefit_boundary":"Administrative touch time only;does not shorten official closure timestamps,verify work,monetize waiting,remove staff or imply causal effects. No separate rework/quality benefit added.",
+  "unknown_costs":"Cash cost,licenses,hosting cost,loaded wage,opportunity cost valuation and financial ROI are not modeled;unknown is not zero",
+  "observed_context": {
+    "wider_creation_interval":"2025-01-01 inclusive to 2026-01-01 exclusive;three selected service types;latest states observed12December2026",
+    "wider_raw_staged":183769,"wider_operational":175604,"wider_timing_eligible":175604,
+    "wider_completed":173046,"wider_canceled":837,"wider_open":1721,"wider_warnings":3457,
+    "smoke_raw_staged":257,"smoke_operational":251,"smoke_timing_eligible":251,
+    "smoke_completed":240,"smoke_canceled":9,"smoke_open":2,"smoke_warnings":4,
+    "normal_cases":10,"normal_events":39,"normal_operations":39,
+    "source":"planning/WA06 Verified Cohort - 2026-12-12.json;source-preservation/verification.json in current execution",
+    "boundary":"Context only;no observed row supplies pilot volume,touch time,adoption or benefit. Original4 and wider3457 warnings are separate observations and not additive."
+  }
+}
